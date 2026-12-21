@@ -1,0 +1,6 @@
+expenses.json
+__pycache__/
+.venv-1/
+.env
+day[0-9][0-9].py
+_expenses.py
