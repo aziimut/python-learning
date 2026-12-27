@@ -3,6 +3,9 @@ from storage import load_data, save_data, FILENAME
 from rich.console import Console
 from rich.table import Table
 
+
+
+
 console = Console()
 
 
@@ -34,43 +37,43 @@ def show_report(data):
 def main(): 
     data = load_data(FILENAME)
     while True:
-        print("\n=== Учёт расходов ===")
-        print("1 — Добавить расход")
-        print("2 — Отчёт по категориям")
-        print("3 — Самая затратная категория")
-        print("0 — Выход")
+        console.print("\n=== Учёт расходов ===")
+        console.print("1 — Добавить расход")
+        console.print("2 — Отчёт по категориям")
+        console.print("3 — Самая затратная категория")
+        console.print("0 — Выход")
         choice = input("Выберите пункт: ").strip() 
         if choice == "1":
             category = input("Категория: ").strip().lower() 
             if not category: 
-                print("Введите название категории.")
+                console.print("Введите название категории.", style="bold red")
                 continue 
             try: 
                 amount = float(input("Сумма: ").replace(",", ".")) 
                 if amount < 0: 
-                    print("Сумма не может быть отрицательной.")
+                    console.print("Сумма не может быть отрицательной.", style="bold red")
                     continue
             except ValueError: 
-                print("Введите сумму числом.")
+                console.print("Введите сумму числом.", style="bold red")
                 continue
             add_expense(data, category, amount) 
             save_data(data, FILENAME) 
-            print("Расход добавлен.")
+            console.print("Расход добавлен.", style="bold green")
         elif choice == "2":
             show_report(data)
         elif choice == "3":
             if not data: 
-                print("Расходов пока нет.")
+                console.print("Расходов пока нет.", style="bold yellow")
                 continue
             name, total_amount = biggest_category(data)  
-            print(f"Самая затратная категория: {name} — {format_money(total_amount)}")
+            console.print(f"Самая затратная категория: {name} — {format_money(total_amount)}", style="bold blue")
         elif choice == "0":
             break 
         else:  
-            print("Нет такого пункта.") 
+            console.print("Нет такого пункта.", style="bold red")
 
-try:
-    if __name__ == "__main__":
+if __name__ == "__main__":
+    try:
         main()
-except KeyboardInterrupt:
-    print("\nВыход. Данные сохранены.")
+    except KeyboardInterrupt:
+        console.print("\nВыход. Данные сохранены.", style="bold yellow")
